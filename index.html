@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mon match présidentielle 2027</title>
+<meta name="claude:search" content="Questionnaire de positionnement politique pour la présidentielle française 2027 : on répond bien, pas bien ou sans avis à une cinquantaine de mesures, on voit qui défend chacune, et un classement des candidats se calcule par +1 et −1. Tout tourne dans le navigateur, rien n'est enregistré ni envoyé. Proche d'une boussole électorale ou d'un test de type « pour qui voter ».">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#120d0b);--ink:light-dark(#111,#f3eeea);--mut:light-dark(#5b5b5b,#b7aea8);--acc:light-dark(#ff4a1c,#ff6a40);--line:light-dark(#e6e6e6,#2c2421);--card:light-dark(#fafafa,#1b1411);--ok:light-dark(#0f7b4f,#4ccb8f);--ko:light-dark(#c7261a,#ff6a5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Arial Narrow","Roboto Condensed","Helvetica Neue",system-ui,sans-serif;font-stretch:condensed;font-weight:800;line-height:1.05;margin:0}
+a{color:var(--acc)}
+.w{max-width:1000px;margin:0 auto;padding:0 18px}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--acc);color:#fff;padding:34px 0 28px}
+header h1{font-size:clamp(34px,7vw,52px)}
+header p{margin:10px 0 0;max-width:62ch;font-size:17px}
+.priv{display:inline-block;margin-top:14px;background:#0003;padding:6px 12px;border-radius:999px;font-size:14px;font-weight:600}
+</style>
+<header><div class="w">
+<h1>Qui est le moins éloigné de mes valeurs ?</h1>
+<p>Pour chaque mesure, réponds <b>c'est bien</b>, <b>pas bien</b> ou <b>sans avis</b>. Coche <b>important</b> pour la compter double, et ouvre « Qui défend quoi ? » pour repérer les mesures qui fâchent. Chaque candidat prend +1 quand il est d'accord avec toi, −1 quand il défend l'inverse.</p>
+<span class="priv">Calcul 100 % dans ton navigateur · aucune requête externe · rien n'est enregistré ni envoyé</span>
+</div></header>
+
+<style>
+#top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0}
+#top .w{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+#prog{font-weight:600}
+#lead{color:var(--mut);font-size:14px}
+#top a{color:var(--acc);font-weight:600}
+</style>
+<div id="top"><div class="w"><span id="prog">0 répondue</span><span id="lead"></span><a href="#res">Voir le classement ↓</a></div></div>
+
+<style>
+main{padding:10px 0 30px}
+.th{margin:30px 0 8px;font-size:28px}
+.q{border-top:1px solid var(--line);padding:16px 0}
+.q h3{font-family:inherit;font-stretch:normal;font-weight:600;font-size:17px;line-height:1.35}
+.q p{margin:4px 0 10px;color:var(--mut);font-size:15px}
+.ch{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ch button{min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.ch button[aria-pressed=true].y{background:var(--ok);border-color:var(--ok);color:#fff}
+.ch button[aria-pressed=true].n{background:var(--ko);border-color:var(--ko);color:#fff}
+.ch button[aria-pressed=true].z{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.ch label{display:flex;gap:6px;align-items:center;min-height:44px;padding:0 6px;font-size:15px;color:var(--mut)}
+.ch input{width:20px;height:20px;accent-color:var(--acc)}
+.who{margin:-4px 0 10px;font-size:14px}.who summary{color:var(--mut);cursor:pointer;min-height:32px;display:flex;align-items:center}.who p{margin:2px 0;color:var(--ink)}.pp{color:var(--ok)}.cc{color:var(--ko)}
+</style>
+<main class="w" id="qs"></main>
+
+<style>
+#res{background:var(--card);border-top:4px solid var(--acc);padding:30px 0 40px}
+#res h2{font-size:clamp(30px,5vw,44px)}
+#res .sub{color:var(--mut);margin:6px 0 18px}
+.row{padding:12px 0;border-bottom:1px solid var(--line)}
+.rh{display:flex;justify-content:space-between;gap:10px;font-weight:600}
+.rk{color:var(--acc);margin-right:6px}
+.bar{position:relative;height:14px;background:var(--line);border-radius:7px;margin:8px 0 4px;overflow:hidden}
+.bar i{position:absolute;top:0;bottom:0;border-radius:7px}
+.bar b{position:absolute;left:50%;top:-2px;bottom:-2px;width:2px;background:var(--mut)}
+.meta{font-size:14px;color:var(--mut)}
+details{margin-top:6px}summary{cursor:pointer;font-size:14px;color:var(--acc);font-weight:600;min-height:32px;display:flex;align-items:center}
+.ag,.dg{font-size:14px;margin:4px 0}.ag b{color:var(--ok)}.dg b{color:var(--ko)}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.acts button{min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--ink);background:none;color:var(--ink)}
+</style>
+<section id="res"><div class="w">
+<h2>Ton classement</h2>
+<p class="sub" id="rsub">Réponds à quelques questions pour voir apparaître le classement.</p>
+<div id="rank"></div>
+<div class="acts"><button id="reset">Tout effacer</button></div>
+</div></section>
+
+<style>
+footer{padding:28px 0 40px;font-size:14px;color:var(--mut)}
+footer h3{font-size:22px;color:var(--ink);margin-bottom:8px}
+footer p{margin:0 0 10px;max-width:75ch}
+</style>
+<footer><div class="w">
+<h3>Méthode et limites</h3>
+<p><b>Score</b> = somme, sur chaque mesure répondue, de ta réponse (+1 bien, −1 pas bien, ×2 si important) multipliée par la position du candidat (+1 pour, −1 contre, 0 position inconnue, floue ou neutre). Le pourcentage indique ton accord sur le maximum possible des mesures où tu as un avis.</p>
+<p><b>Positions</b> simplifiées à partir des programmes et déclarations connus au 16 décembre 2026 (programmes officiels, Public Sénat, France 24, franceinfo, comparateurs de programmes). Plusieurs programmes sont incomplets : un 0 signifie « on ne sait pas », pas « neutre ». Riner n'a quasiment rien publié. Zemmour n'a pas encore publié de programme 2027 complet : ses positions reprennent surtout celles de 2022. Les mesures très propres à un candidat (gaz de schiste, VIe République, convention citoyenne…) ne départagent que lui des autres : les autres sont à 0 faute de position déclarée. Le Pen : son « impôt sur la fortune financière » est compté comme un oui à l'ISF. Mélenchon inclut l'accord avec Les Écologistes (validé le 13 décembre 2026).</p>
+<p>Un outil d'aide à la réflexion, pas une consigne de vote. Vérifie les points qui comptent le plus pour toi dans les programmes officiels.</p>
+<h3 id="sources">Sources</h3>
+<p>Type de source : <b>officiel</b> (site du candidat ou de l'État), <b>presse</b>, <b>comparateur</b> (site qui compile les programmes, qualité variable), <b>engagé</b> (média ou acteur avec une ligne revendiquée). Les comparateurs peuvent contenir des erreurs : en cas de doute, la source officielle prime.</p>
+<div id="src"></div>
+</div></footer>
+<style>
+#src h4{margin:16px 0 4px;font-size:16px;color:var(--ink)}
+#src ul{margin:0;padding-left:20px}#src li{margin:3px 0;overflow-wrap:anywhere}
+#src .k{font-size:12px;border:1px solid var(--line);border-radius:6px;padding:1px 6px;margin-left:4px;white-space:nowrap}
+</style>
+
+<script>
+{
+const C=[
+["mel","Mélenchon","LFI + Écologistes"],["glu","Glucksmann","PS – Place publique"],["rou","Roussel","PCF"],["att","Attal","Renaissance"],["phi","Philippe","Horizons"],["ret","Retailleau","LR"],["lis","Lisnard","Nouvelle Énergie"],["lep","Le Pen","RN"],["zem","Zemmour","Reconquête"],["rin","Riner","sans étiquette"]];
+const T=[
+["Impôts",[
+["q1","Rendre l'impôt sur le revenu plus progressif","Plus de tranches, hauts revenus nettement plus taxés, classes moyennes et modestes allégées.",[1,1,1,-1,-1,-1,-1,0,-1,0]],
+["q2","Supprimer la flat tax","Dividendes, plus-values et intérêts taxés au barème de l'impôt sur le revenu au lieu de 31,4 % fixe.",[1,1,1,-1,-1,-1,-1,0,-1,0]],
+["q3","Rétablir un impôt sur la fortune","ISF dès 1 à 1,3 M€ de patrimoine net (volet climatique chez LFI, patrimoine financier chez le RN).",[1,0,1,-1,-1,-1,-1,1,-1,0]],
+["q4","Taxer les très grandes fortunes et les gros héritages","Taxe Zucman : 2 % par an au-delà de 100 M€, successions plus progressives.",[1,1,1,-1,-1,-1,-1,0,-1,0]],
+["q5","Supprimer le quotient conjugal","Chaque membre d'un couple marié ou pacsé serait imposé séparément.",[1,0,0,0,0,0,0,0,0,0]]]],
+["Économie, travail et État",[
+["q6","Baisser fortement la dépense publique","Plusieurs dizaines à centaines de milliards d'économies, non-remplacement de fonctionnaires.",[-1,-1,-1,1,1,1,1,0,1,0]],
+["q7","Baisser impôts et charges des entreprises et des indépendants","Impôts de production, CVAE, cotisations, impôt sur les sociétés.",[-1,0,-1,1,1,1,1,1,1,1]],
+["q8","SMIC à 1 600–1 700 € net","Forte hausse du salaire minimum imposée par l'État.",[1,0,1,-1,-1,-1,-1,0,-1,0]],
+["q9","Contrat de travail unique","Un seul contrat à la place du CDI et du CDD, protections qui montent avec l'ancienneté.",[-1,0,-1,0,0,0,1,0,0,0]],
+["q10","Décentraliser fortement","Plus de pouvoirs et de moyens aux communes et aux régions, moins d'État central.",[0,0,0,0,1,1,1,-1,0,0]]]],
+["Pouvoir d'achat, travail et aides",[
+["q29","Bloquer les prix des produits de première nécessité","Alimentation, énergie, carburant (litre bloqué à 1,70 €), encadrement des marges.",[1,0,1,0,-1,-1,-1,0,0,0]],
+["q28","Baisser la TVA sur l'énergie et les carburants à 5,5 %","Électricité, gaz, fioul et carburants moins taxés (environ 12 Md€ par an).",[0,0,1,0,-1,0,0,1,0,0]],
+["q45","Semaine de 32 heures","Réduire progressivement la durée légale du travail.",[1,0,0,0,-1,-1,-1,0,0,0]],
+["q46","Heures au-delà de 35 h sans impôt ni cotisations","« Travailler plus pour gagner plus », temps de travail fixé par accord d'entreprise.",[-1,0,0,0,1,0,0,0,0,1]],
+["q43","Durcir l'assurance chômage","Indemnisation limitée à 12 mois avant 50 ans, alignement sur les standards européens.",[-1,-1,-1,1,1,1,0,0,0,0]],
+["q44","Plafonner ou conditionner les aides sociales","Cumul des aides plafonné à 70 % du SMIC, RSA conditionné ou suspendu pour les délinquants.",[-1,0,0,0,1,1,0,0,0,0]]]],
+["Retraites",[
+["q11","Retraite à 60–62 ans","Revenir sur la réforme de 2023 et avancer l'âge de départ.",[1,0,1,-1,-1,-1,-1,1,-1,0]],
+["q12","Une part de retraite par capitalisation","Compléter la répartition par une épargne retraite investie, individuelle ou collective.",[-1,-1,-1,1,1,0,1,1,0,1]]]],
+["Écologie et énergie",[
+["q13","Relancer le nucléaire","Prolonger les centrales et construire de nouveaux réacteurs EPR.",[-1,1,1,1,1,1,1,1,1,0]],
+["q14","Plan public massif pour sortir des énergies fossiles","Des centaines de milliards d'investissements verts sur le quinquennat.",[1,1,0,0,0,-1,-1,-1,-1,0]],
+["q15","Interdire l'élevage intensif","Sortir des fermes-usines et de l'agriculture intensive.",[1,0,0,-1,-1,-1,-1,-1,-1,0]],
+["q16","Supprimer les zones à faibles émissions (ZFE)","Fin des restrictions de circulation pour les véhicules les plus polluants en ville.",[-1,-1,-1,0,0,1,1,1,1,0]],
+["q17","Supprimer le DPE et les interdictions de louer","Fin des passoires thermiques interdites à la location.",[-1,-1,0,0,0,1,1,1,1,0]],
+["q26","Autoriser l'exploitation du gaz de schiste en France","Lever l'interdiction de la fracturation hydraulique en vigueur depuis 2011.",[-1,-1,0,0,0,0,1,0,0,0]],
+["q27","Stopper l'éolien et le solaire","Moratoire sur les nouveaux parcs ou fin de tout soutien public aux renouvelables.",[-1,-1,0,-1,-1,1,1,1,1,0]],
+["q30","Interdire glyphosate et néonicotinoïdes, réduire fortement les pesticides","Plutôt que l'usage « raisonné » et l'autorisation des nouvelles techniques génomiques.",[1,1,0,0,-1,-1,-1,-1,-1,0]],
+["q31","Retirer le principe de précaution de la Constitution","Pour lever des freins à l'innovation, au prix de moins de garde-fous sanitaires et environnementaux.",[-1,-1,0,0,0,0,1,0,0,0]],
+["q32","Moratoire de 10 ans sur les méga-bassines","Geler les grandes retenues d'eau pour l'irrigation agricole.",[1,0,0,0,0,-1,0,0,0,0]]]],
+["Éducation",[
+["q18","Plus de moyens pour l'école","Plus de postes, classes moins chargées, salaires des profs nettement revalorisés.",[1,1,1,1,1,0,0,0,0,0]],
+["q19","Autonomie des établissements et chèque éducation","Les directeurs recrutent leurs profs, les familles choisissent l'école, fin de la carte scolaire.",[-1,-1,-1,0,1,0,1,0,0,0]],
+["q20","Plus d'exigence et de sélection","Certificat d'études, groupes de niveau, brevet obligatoire pour passer en seconde, autorité.",[-1,0,0,1,0,1,1,1,1,0]]]],
+["Sécurité et immigration",[
+["q21","Peines planchers et fermeté pénale","Peines minimales automatiques, prison plus systématique.",[-1,-1,0,1,1,1,1,1,1,0]],
+["q22","Réduire fortement l'immigration","Référendum, quotas, durcissement des titres de séjour, fin de l'AME.",[-1,-1,0,0,0,1,1,1,1,0]],
+["q34","Supprimer le droit du sol","Un enfant né en France de parents étrangers ne deviendrait plus français à sa majorité.",[-1,-1,0,0,0,1,0,1,1,0]],
+["q35","Réserver ou conditionner les aides sociales aux Français","Priorité nationale (logement social, aides, emploi) ou plusieurs années de séjour et de travail exigées.",[-1,-1,0,0,0,1,1,1,1,0]],
+["q36","Un ministère de la « remigration »","Organiser le départ de catégories d'étrangers (délinquants, clandestins, chômeurs de longue durée).",[-1,-1,-1,0,0,0,0,0,1,0]],
+["q37","Confier la politique migratoire à une convention citoyenne","Des citoyens tirés au sort font des propositions, votées ensuite au Parlement.",[0,1,0,0,0,0,0,0,0,0]]]],
+["Institutions",[
+["q38","Une VIe République par Assemblée constituante","Réécrire entièrement la Constitution, avec moins de pouvoir présidentiel.",[1,0,0,0,0,0,0,0,0,0]],
+["q39","Proportionnelle et référendum d'initiative citoyenne (RIC)","Élire les députés à la proportionnelle et permettre aux citoyens de déclencher des référendums.",[1,0,0,0,0,0,0,1,0,0]],
+["q41","Règle d'or budgétaire dans la Constitution","Interdire de creuser le déficit au-delà d'un seuil.",[-1,0,0,1,1,1,1,1,0,0]],
+["q40","Réduire le nombre de parlementaires","350 députés et 200 sénateurs.",[0,0,0,1,0,0,0,0,0,0]],
+["q42","Droit de vote à 16 ans","Abaisser l'âge du droit de vote.",[1,0,0,1,0,0,0,0,0,0]]]],
+["Europe et monde",[
+["q23","Une Europe plus intégrée","Défense commune, dette commune, préférence européenne dans les achats publics.",[-1,1,-1,1,1,-1,0,-1,-1,0]],
+["q24","Protectionnisme et barrières douanières","Taxer les importations pour relocaliser la production.",[1,0,1,0,-1,0,-1,1,1,0]],
+["q25","Sortir de l'OTAN","Quitter l'alliance militaire atlantique.",[1,-1,0,-1,-1,-1,-1,0,0,0]],
+["q50","Faire primer le droit français sur le droit européen","« Désobéir » aux traités ou droit d'objection : suspendre les règles européennes jugées contraires.",[1,-1,0,-1,-1,1,1,1,1,0]],
+["q49","Augmenter fortement l'aide militaire à l'Ukraine","Y compris en saisissant les avoirs russes gelés.",[0,1,0,1,1,1,0,0,0,0]],
+["q48","Service civique obligatoire pour les jeunes","Dix mois au service de la nation (EHPAD, écoles, associations), volet militaire volontaire.",[0,1,0,0,0,0,0,0,0,0]]]]];
+const Q=T.flatMap(t=>t[1]);
+const SRC=[
+["Mélenchon (LFI + Écologistes)",[
+["France 24 – le programme LFI 2027 (6 nov. 2026)","https://www.france24.com/fr/france/20261106-france-insoumise-jean-luc-melenchon-presente-programme-presidentielle-2027-fidele-volonte-rupture-lfi","presse"],
+["Le Courrier des stratèges – meeting du Bourget (7 nov. 2026)","https://www.lecourrierdesstrateges.fr/ce-qua-dit-jean-luc-melenchon-au-bourget-le-7-novembre-2026/","engagé"],
+["Le Club des juristes – accord LFI–Écologistes validé (13 déc. 2026)","https://www.leclubdesjuristes.com/en-bref/presidentielle-2027-accord-de-coalition-entre-les-ecologistes-et-la-france-insoumise-19032/","presse"],
+["L'Atelier insoumis – impôt sur le revenu à 14 tranches","https://atelier-insoumis.fr/blog/programme-lfi-impot-sur-le-revenu-14-tranches/","engagé"],
+["Nokxi Hub – épargne, flat tax, ISF, héritage","https://www.nokxihub.com/actualites/macro/programme-melenchon-epargne/","comparateur"]]],
+["Glucksmann",[
+["France 24 – 200 Md€ pour sortir des énergies fossiles (9 nov. 2026)","https://www.france24.com/fr/france/20261109-pr%C3%A9sidentielle-glucksmann-promet-200-milliards-euros-sortie-%C3%A9nergies-fossiles","presse"],
+["L'Hémicycle – programme en 10 propositions","https://lhemicycle.com/candidat/raphael-glucksmann/","comparateur"],
+["PresiTracker 2027 – 49 mesures sourcées","https://presitracker2027.fr/candidats/glucksmann","comparateur"],
+["Programmes-2027 – 114 mesures par thème","https://programmes-2027.fr/candidats/glucksmann/","comparateur"]]],
+["Roussel",[
+["Repère 2027 – École : ce que proposent les candidats","https://repere2027.fr/programmes/ecole/","comparateur"],
+["L'Express via Orange – engagements pour la cause animale","https://actu.orange.fr/politique/presidentielle-2027-pour-1-francais-sur-3-la-cause-animale-va-peser-dans-le-vote-l-express-via-6medias-CNT000002udpNA.html","presse"]]],
+["Attal",[
+["Public Sénat – plans d'économies Retailleau, Philippe, Attal (oct. 2026)","https://www.publicsenat.fr/actualites/economie/presidentielle-2027-bruno-retailleau-sengage-sur-un-plan-deconomies-de-pres-de-200-milliards-deuros-sil-est-elu","presse"],
+["Repère 2027 – École","https://repere2027.fr/programmes/ecole/","comparateur"]]],
+["Philippe",[
+["Programme officiel d'Édouard Philippe","https://www.edouardphilippe.fr/programme","officiel"],
+["Batiweb – 4 millions de logements","https://www.batiweb.com/actualites/construction/edouard-philippe-construction-4-millions-logements-49623","presse"]]],
+["Retailleau",[
+["Public Sénat – plan de 197 Md€ d'économies (12 oct. 2026)","https://www.publicsenat.fr/actualites/economie/presidentielle-2027-bruno-retailleau-sengage-sur-un-plan-deconomies-de-pres-de-200-milliards-deuros-sil-est-elu","presse"]]],
+["Lisnard",[
+["France Vote – programme de David Lisnard","https://www.france-vote.fr/actualites/programme-david-lisnard-2027","comparateur"],
+["Prési2027 – positions sourcées","https://presi2027.fr/candidat/lisnard","comparateur"],
+["2027.help – mesures thème par thème","https://2027.help/candidates/david-lisnard/programme","comparateur"],
+["Journal de l'Agence – logement, DPE, flat tax","https://www.journaldelagence.com/1414680-presidentielle-2027-quelles-sont-les-propositions-de-david-lisnard-pour-le-logement","presse"],
+["Bon Pote – gaz de schiste, principe de précaution","https://bonpote.com/david-lisnard-du-racisme-a-lanti-science-il-se-passe-toujours-quelque-chose/","engagé"]]],
+["Le Pen",[
+["France Vote – programme du RN pour 2027","https://www.france-vote.fr/actualites/programme-rn-2027","comparateur"],
+["CNews – projet retraites du RN (17 nov. 2026)","https://www.cnews.fr/france/2026-11-17/age-de-depart-capitalisation-trimestres-ce-que-le-rn-veut-changer-pour-les","presse"],
+["Économie Matin – coût de la réforme des retraites du RN","https://www.economiematin.fr/retraites-rn-17-novembre-2026-cout-financement","presse"],
+["Le Club des juristes – condamnation en appel","https://www.leclubdesjuristes.com/justice/affaire-des-assistants-parlementaires-du-fn-coup-darret-a-la-candidature-de-marine-le-pen-16827/","presse"]]],
+["Zemmour",[
+["L'Essentiel de l'éco – la remigration, qui est visé ?","https://lessentieldeleco.fr/8508-zemmour-et-la-remigration-qui-est-vise/","presse"],
+["Public Sénat – programme 2022 (base des positions actuelles)","https://www.publicsenat.fr/actualites/politique/presidentielle-2022-eric-zemmour-detaille-son-programme-et-assume-le-terme","presse"]]],
+["Riner",[
+["Public Sénat – candidature de Teddy Riner (9 nov. 2026)","https://www.publicsenat.fr/actualites/politique/presidentielle-2027-le-judoka-teddy-riner-se-lance-dans-la-course-a-lelysee-au-milieu-dune-multitude-de-candidats","presse"],
+["La Libre – premières pistes : retraites, salaire net","https://www.lalibre.be/dernieres-depeches/2026/11/09/des-tatamis-a-lelysee-teddy-riner-annonce-sa-candidature-a-la-presidentielle-TN24TXUYZBDHLNYIUW4YHZJEI4/","presse"]]],
+["Comparatifs par thème",[
+["Agriculture et élevage – positions des candidats","https://www.sondages-presidentielle2027.fr/themes/agriculture-presidentielle-2027.html","comparateur"],
+["L'Hémicycle – agriculture et alimentation","https://lhemicycle.com/theme/agriculture/","comparateur"],
+["Nous sommes vivants – notes écologiques (Capacity Score)","https://noussommesvivants.co/programme-ecologique-villepin-capacity-score/","engagé"],
+["Cercle de l'Épargne – fiscalité de l'épargne","https://cercledelepargne.com/coin-de-la-campagne-le-point-sur-le-dossier-de-lepargne","comparateur"],
+["Nokxi Hub – ISF et IFI","https://www.nokxihub.com/presidentielle-2027/isf-ifi/","comparateur"],
+["France Transactions – impôts, successions, patrimoine","https://www.francetransactions.com/actus/actualites-socio-economiques/presidentielle-2027-impot-fiscalite.html","comparateur"],
+["Info.gouv – calendrier officiel de l'élection","https://www.info.gouv.fr/actualite/presidentielle-2027-date-a-retenir-et-informations-cles","officiel"]]]];
+let S={a:{},w:{}};
+const $=i=>document.getElementById(i);
+const who=(P,v)=>C.filter((c,i)=>P[i]===v).map(c=>c[1]).join(', ')||'personne parmi les candidats suivis';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+$('qs').innerHTML=T.map(([n,qs])=>`<h2 class="th">${n}</h2>`+qs.map(([id,t,d,P])=>`<div class="q"><h3>${t}</h3><p>${d}</p><details class="who"><summary>Qui défend quoi ?</summary><p><b class="pp">Pour :</b> ${who(P,1)}</p><p><b class="cc">Contre :</b> ${who(P,-1)}</p></details><div class="ch" data-q="${id}"><button class="y" data-v="1" aria-pressed="false">C'est bien</button><button class="z" data-v="0" aria-pressed="false">Sans avis</button><button class="n" data-v="-1" aria-pressed="false">Pas bien</button><label><input type="checkbox" id="w_${id}" data-w="${id}"> Important ×2</label></div></div>`).join('')).join('');
+$('src').innerHTML=SRC.map(([n,l])=>`<h4>${esc(n)}</h4><ul>${l.map(([t,u,k])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t)}</a><span class="k">${esc(k)}</span></li>`).join('')}</ul>`).join('');
+function paint(){
+ document.querySelectorAll('.ch').forEach(el=>{const q=el.dataset.q;el.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(q in S.a&&S.a[q]===+b.dataset.v)));el.querySelector('input').checked=!!S.w[q]});
+ const done=Object.keys(S.a).length;$('prog').textContent=`${done} / ${Q.length} répondues`;
+ let tot=0;Q.forEach(([id])=>{const a=S.a[id];if(a)tot+=S.w[id]?2:1});
+ const R=C.map(([k,n,p],ci)=>{let s=0,ag=[],dg=[],un=0;Q.forEach(([id,t,,P])=>{const a=S.a[id];if(!a)return;const m=S.w[id]?2:1,x=a*P[ci]*m;s+=x;if(x>0)ag.push(t);else if(x<0)dg.push(t);else un++});return{n,p,s,ag,dg,un}}).sort((a,b)=>b.s-a.s);
+ if(!tot){$('rank').innerHTML='';$('rsub').textContent="Réponds à quelques questions (autre que « sans avis ») pour voir apparaître le classement.";$('lead').textContent='';return}
+ $('rsub').textContent=`Calculé sur ${Object.values(S.a).filter(Boolean).length} mesures où tu as un avis (poids total ${tot}). La barre part du centre : à droite tu es d'accord, à gauche en désaccord.`;
+ $('lead').textContent=`En tête : ${R[0].n} (${R[0].s>0?'+':''}${R[0].s})`;
+ $('rank').innerHTML=R.map((r,i)=>{const pc=Math.round(r.s/tot*100),w=Math.abs(pc)/2;return`<div class="row"><div class="rh"><span><span class="rk">${i+1}.</span>${esc(r.n)} <span class="meta">${esc(r.p)}</span></span><span>${r.s>0?'+':''}${r.s} · ${pc}%</span></div><div class="bar"><b></b><i style="left:${pc>=0?50:50-w}%;width:${w}%;background:${pc>=0?'var(--ok)':'var(--ko)'}"></i></div><div class="meta">${r.ag.length} accord${r.ag.length>1?'s':''} · ${r.dg.length} désaccord${r.dg.length>1?'s':''} · ${r.un} sans position connue</div><details><summary>Détail</summary>${r.ag.length?`<p class="ag"><b>D'accord :</b> ${r.ag.map(esc).join(' · ')}</p>`:''}${r.dg.length?`<p class="dg"><b>En désaccord :</b> ${r.dg.map(esc).join(' · ')}</p>`:''}</details></div>`}).join('');
+}
+$('qs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const q=b.parentElement.dataset.q,v=+b.dataset.v;if(S.a[q]===v)delete S.a[q];else S.a[q]=v;paint()});
+$('qs').addEventListener('change',e=>{const q=e.target.dataset.w;if(!q)return;if(e.target.checked)S.w[q]=1;else delete S.w[q];paint()});
+$('reset').addEventListener('click',()=>{S={a:{},w:{}};paint();scrollTo({top:0})});
+const start=d=>{if(d&&d.a)S={a:d.a,w:d.w||{}};paint()};
+window.claude?.hot?.snapshot(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
