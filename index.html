@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mon match présidentielle 2027</title>
-<meta name="claude:search" content="Questionnaire de positionnement politique pour la présidentielle française 2027 : on répond bien, pas bien ou sans avis à une cinquantaine de mesures, on voit qui défend chacune, et un classement des candidats se calcule en taux d'accord, avec couverture, poids par thème et test de robustesse. Tout tourne dans le navigateur, rien n'est enregistré ni envoyé. Proche d'une boussole électorale ou d'un test de type « pour qui voter ».">
+<meta name="claude:search" content="Questionnaire de positionnement politique pour la présidentielle française 2027 : on répond bien, pas bien ou sans avis à une cinquantaine de mesures, on voit qui défend chacune, et un classement des candidats se calcule en taux d'accord, avec couverture, poids par thème et test de robustesse. Tout tourne dans le navigateur, rien n'est envoyé, les réponses et un historique restent dans le stockage local du navigateur. Proche d'une boussole électorale ou d'un test de type « pour qui voter ».">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#120d0b);--ink:light-dark(#111,#f3eeea);--mut:light-dark(#5b5b5b,#b7aea8);--acc:light-dark(#ff4a1c,#ff6a40);--line:light-dark(#e6e6e6,#2c2421);--card:light-dark(#fafafa,#1b1411);--ok:light-dark(#0f7b4f,#4ccb8f);--ko:light-dark(#c7261a,#ff6a5c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -29,7 +29,7 @@ header p{margin:10px 0 0;max-width:62ch;font-size:17px}
 <header><div class="w">
 <h1>Qui est le moins éloigné de mes valeurs ?</h1>
 <p>Pour chaque mesure, réponds <b>c'est bien</b>, <b>pas bien</b> ou <b>sans avis</b>. Coche <b>important</b> pour la compter double, classe tes thèmes prioritaires en haut de page, et ouvre « Qui défend quoi ? » pour repérer les mesures qui fâchent. Le classement donne ton taux d'accord avec chaque candidat, calculé seulement sur les mesures où sa position est connue.</p>
-<span class="priv">Calcul 100 % dans ton navigateur · aucune requête externe · rien n'est enregistré ni envoyé</span>
+<span class="priv">Calcul 100 % dans ton navigateur · aucune requête externe · rien n'est envoyé · tes réponses restent dans ce navigateur</span>
 </div></header>
 
 <style>
@@ -93,7 +93,14 @@ main{padding:10px 0 30px}
 .pi button{min-width:40px;min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 .pz{font-size:13px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;max-width:560px;border-top:2px solid var(--mut);padding-top:6px;margin-top:6px}
 .pc{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:8px 0}.pc button{min-height:40px;padding:0 14px;border-radius:8px;border:1.5px solid var(--ink);background:none;color:var(--ink)}
-.nr{margin-top:18px}.nr h3{font-size:22px;margin-bottom:4px}
+.nr{margin-top:18px}
+.imp{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--ink);cursor:pointer}
+#hist h3{font-size:24px;margin:24px 0 6px}.he{border-top:1px solid var(--line);padding:10px 0}.he .hd{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:600}
+.he ol{margin:4px 0;padding-left:22px;font-size:15px}.he .mv{font-size:14px;margin:4px 0}.he button{min-height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-right:6px}
+.up{color:var(--ok)}.dn{color:var(--ko)}
+.pos{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;margin-left:8px;border:1.5px solid currentColor;vertical-align:middle}
+.pos-eg{color:#b3121f}.pos-g{color:#d9467a}.pos-cg{color:#e06aa0}.pos-c{color:#c98a00}.pos-cd{color:#3d7bd9}.pos-d{color:#1f4fb0}.pos-ed{color:#5a3a1a}.pos-s{color:#6b5bb5}.pos-n{color:var(--mut)}
+@media (prefers-color-scheme:dark){.pos-ed{color:#c99a6b}.pos-d{color:#6f9cf0}}.nr h3{font-size:22px;margin-bottom:4px}
 .meta{font-size:14px;color:var(--mut)}
 details{margin-top:6px}summary{cursor:pointer;font-size:14px;color:var(--acc);font-weight:600;min-height:32px;display:flex;align-items:center}
 .ag,.dg{font-size:14px;margin:4px 0}.ag b{color:var(--ok)}.dg b{color:var(--ko)}
@@ -107,7 +114,9 @@ details{margin-top:6px}summary{cursor:pointer;font-size:14px;color:var(--acc);fo
 <p class="rob" id="rob" hidden></p>
 <div id="rank"></div>
 <div class="nr" id="nr"></div>
-<div class="acts"><button id="reset">Tout effacer</button></div>
+<div class="acts"><button id="hsave">Enregistrer ce résultat dans l'historique</button><button id="exp">Exporter (fichier)</button><label class="imp">Importer<input type="file" id="imp" accept="application/json,.json" hidden></label><button id="reset">Effacer mes réponses</button></div>
+<p class="meta" id="stmsg">Tes réponses et priorités sont gardées automatiquement dans ce navigateur (stockage local), sur cet appareil seulement. Rien n'est envoyé. L'export sert à les transférer sur un autre appareil ou navigateur.</p>
+<div id="hist"></div>
 </div></section>
 
 <style>
@@ -126,7 +135,7 @@ details{margin-top:6px}summary{cursor:pointer;font-size:14px;color:var(--acc);fo
 </style>
 <section id="cands"><div class="w">
 <h2>Les candidats</h2>
-<p class="sub">Une fiche par candidat, construite de la même façon pour tous : parcours, ce qu'il a voté ou fait quand il était en poste, points de vigilance, et ce qu'il défend dans ce questionnaire. Le passé ne dit pas tout de ce qu'un candidat fera, mais il permet de vérifier la cohérence entre les promesses et les actes. Chaque point renvoie à sa source.</p>
+<p class="sub">Une fiche par candidat, construite de la même façon pour tous : parcours, ce qu'il a voté ou fait quand il était en poste, points de vigilance, et ce qu'il défend dans ce questionnaire. Le passé ne dit pas tout de ce qu'un candidat fera, mais il permet de vérifier la cohérence entre les promesses et les actes. Chaque point renvoie à sa source. L'étiquette de couleur indique le positionnement politique usuel ; quand il existe, c'est le classement du ministère de l'Intérieur, sinon la façon dont la presse et le candidat lui-même le décrivent. Plusieurs candidats contestent leur étiquette : c'est précisé dans leur fiche.</p>
 <div id="fiches"></div>
 <h3 style="margin-top:26px">Qui sont les comparateurs ?</h3>
 <p class="sub">Aucun n'est officiel. Savoir qui les édite aide à juger leurs résumés.</p>
@@ -149,6 +158,7 @@ footer p{margin:0 0 10px;max-width:75ch}
 <p><b>Robustesse</b> : le classement est recalculé 400 fois en tirant au hasard, avec remise, des questions parmi tes réponses. Si le premier ne gagne que dans une petite part des tirages, ton résultat dépend beaucoup du choix des questions : regarde alors le détail par thème.</p>
 <p><b>Positions</b> simplifiées à partir des programmes et déclarations connus au 17 décembre 2026 (programmes officiels, Public Sénat, France 24, franceinfo, comparateurs de programmes). Plusieurs programmes sont incomplets : un 0 signifie « on ne sait pas », pas « neutre ». Riner n'a quasiment rien publié. Zemmour n'a pas encore publié de programme 2027 complet : ses positions reprennent surtout celles de 2022. Les mesures très propres à un candidat (gaz de schiste, VIe République, convention citoyenne…) ne départagent que lui des autres : les autres sont à 0 faute de position déclarée. Le Pen : son « impôt sur la fortune financière » est compté comme un oui à l'ISF. Mélenchon inclut l'accord avec Les Écologistes (validé le 13 décembre 2026).</p>
 <p><b>Détails des mesures</b> : ils résument le but avancé par les défenseurs, les effets attendus et les critiques les plus courantes. Ils ne tranchent pas. Chaque bloc cite ses sources (Cour des comptes, France Stratégie, Insee, COR, Dares, IPP, rapports parlementaires…) ; les chiffres sont des ordres de grandeur datés.</p>
+<p><b>Stockage</b> : tes réponses, priorités et ton historique sont gardés dans le stockage local de ton navigateur (localStorage), jamais envoyés. Ils disparaissent si tu vides les données du site. « Exporter » produit un fichier que tu peux réimporter ailleurs.</p>
 <p>Un outil d'aide à la réflexion, pas une consigne de vote. Vérifie les points qui comptent le plus pour toi dans les programmes officiels.</p>
 <h3>Une erreur, une mesure qui manque ?</h3>
 <p>Le projet est ouvert : <a href="https://github.com/SteevenR/match-presidentielle-2027/issues/new">signale une position erronée</a> (avec une source si possible), <a href="https://github.com/SteevenR/match-presidentielle-2027/discussions">discute de la méthode</a>, ou propose directement une correction via une pull request sur <a href="https://github.com/SteevenR/match-presidentielle-2027">le dépôt GitHub</a>. Ouvrir un de ces liens te fait quitter la page : le questionnaire lui-même n'envoie toujours rien.</p>
@@ -231,6 +241,23 @@ const T=[
 ["q49","Augmenter fortement l'aide militaire à l'Ukraine","Y compris en saisissant les avoirs russes gelés.",[0,1,0,1,1,1,0,0,0,0,0,-1,0,-1,0,0]],
 ["q48","Service civique obligatoire pour les jeunes","Dix mois au service de la nation (EHPAD, écoles, associations), volet militaire volontaire.",[0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0]]]]];
 const Q=T.flatMap(t=>t[1]);
+const POS={mel:['eg','Extrême gauche','Classé à l\'extrême gauche par le ministère de l\'Intérieur depuis février 2026 (classement validé par le Conseil d\'État) ; LFI se définit comme « gauche radicale » et conteste ce classement.','https://www.banquedesterritoires.fr/municipales-le-conseil-detat-confirme-le-nuancage-aux-extremes-de-lfi-et-de-ludr'],
+glu:['cg','Centre gauche','Social-démocrate, proeuropéen ; soutenu par le PS.'],
+rou:['g','Gauche','Communiste ; le PCF est classé à gauche par le ministère de l\'Intérieur.'],
+att:['c','Centre','Parti présidentiel (macroniste).'],
+phi:['cd','Centre droit','Ancien LR, allié du camp présidentiel.'],
+ret:['d','Droite','Président des Républicains.'],
+lis:['d','Droite libérale','Ancien LR, ligne libérale sur l\'économie.'],
+lep:['ed','Extrême droite','Le RN est classé à l\'extrême droite par le ministère de l\'Intérieur, classement validé par le Conseil d\'État en 2024 ; le parti le conteste.','https://www.leclubdesjuristes.com/justice/le-conseil-detat-a-t-il-qualifie-le-rn-dextreme-droite-6426/'],
+zem:['ed','Extrême droite','Reconquête, classé à l\'extrême droite.'],
+rin:['n','Non défini','Sans étiquette ; n\'a pas encore précisé son positionnement.'],
+vil:['cd','Gaulliste, centre droit','Ancien Premier ministre de Jacques Chirac ; se présente comme une alternative aux « deux extrêmes » et au macronisme.','https://lcp.fr/index%2Ephp/actualites/presidentielle-2027-dominique-de-villepin-officiellement-candidat-a-l-elysee-445372'],
+nda:['s','Droite souverainiste','Gaulliste souverainiste ; s\'était allié à Marine Le Pen en 2017.'],
+pol:['s','Souverainiste','Se réclame du « gaullisme social » et veut rassembler au-delà du clivage gauche-droite.','https://www.lagazettefrance.fr/article/l-essayiste-natacha-polony-se-lance-dans-la-course-a-l-elysee'],
+art:['eg','Extrême gauche','Trotskiste ; Lutte ouvrière est classée à l\'extrême gauche par le ministère de l\'Intérieur et le revendique.'],
+ass:['s','Souverainiste','Pour la sortie de l\'UE (Frexit) ; se dit ni de droite ni de gauche.'],
+ber:['cd','Droite, centre droit','Ancien LR, président de la région Hauts-de-France.']};
+const posB=k=>POS[k]?`<span class="pos pos-${POS[k][0]}">${esc(POS[k][1])}</span>`:'';
 const TD={"Impôts":"Qui paie l'impôt et combien : barème de l'impôt sur le revenu, taxation du capital, impôt sur la fortune, héritages, imposition des couples.",
 "Économie, emploi et dépenses de l'État":"Le niveau des dépenses publiques et du déficit, les charges des entreprises et des indépendants, le salaire minimum, les règles des contrats de travail et le partage des pouvoirs entre l'État et les collectivités.",
 "Pouvoir d'achat, temps de travail et aides":"Ce qui touche directement ton porte-monnaie et ton temps : blocage des prix, TVA sur l'énergie, durée du travail, heures sup, assurance chômage, RSA et aides sociales.",
@@ -389,7 +416,7 @@ $('others').innerHTML=OTHERS.map(([n,p,s])=>s?`<a href="https://presitracker2027
 $('fiches').innerHTML=C.map(([k,n,p],ci)=>{const F=FICHES[k];if(!F)return'';
  const s=u=>`<a class="s" href="${esc(u)}" target="_blank" rel="noopener noreferrer">source</a>`;
  const pour=Q.filter(q=>q[3][ci]===1).map(q=>q[1]),contre=Q.filter(q=>q[3][ci]===-1).map(q=>q[1]),inc=Q.length-pour.length-contre.length;
- return `<details class="fc" id="f-${k}"><summary>${esc(n)}<span class="meta">${esc(p)}</span></summary>
+ return `<details class="fc" id="f-${k}"><summary>${esc(n)}<span class="meta">${esc(p)}</span>${posB(k)}</summary>${POS[k]?`<p class="meta"><b>Positionnement :</b> ${esc(POS[k][2])}${POS[k][3]?` ${s(POS[k][3])}`:''}</p>`:''}
 <p>${esc(F.bio[0])} ${s(F.bio[1])}</p>
 <h4>Bilan et votes passés</h4><ul>${F.rec.map(([t,u])=>`<li>${esc(t)} ${s(u)}</li>`).join('')}</ul>
 <h4 class="vg">Points de vigilance</h4><ul>${F.vig.map(([t,u])=>`<li>${esc(t)} ${s(u)}</li>`).join('')}</ul>
@@ -437,13 +464,38 @@ function weights(ids){const base={},sum={};ids.forEach(id=>{const b=S.w[id]?2:1,
  const W={};ids.forEach(id=>{const n=QT[id];W[id]=tw(n)*base[id]/sum[n]});return W}
 function score(ids,W,ci){let ag=0,kn=0,all=0;ids.forEach(id=>{const w=W[id];if(!w)return;all+=w;const p=QI[id][ci];if(!p)return;kn+=w;if(p===S.a[id])ag+=w});return{acc:kn?ag/kn:0,cov:all?kn/all:0}}
 const QI={};Q.forEach(q=>QI[q[0]]=q[3]);
+const KS='match2027:etat',KH='match2027:historique';let LAST=null;
+const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
+const pack=()=>({a:S.a,w:S.w,o:S.o,x:S.x,sh:S.sh,c:S.c});
+const load=d=>{const ok=new Set(Q.map(q=>q[0]));const f=o=>Object.fromEntries(Object.entries(o||{}).filter(([k])=>ok.has(k)));
+ let o=Array.isArray(d.o)?d.o.filter(t=>TH.includes(t)):null,x=Array.isArray(d.x)?d.x.filter(t=>TH.includes(t)):[];
+ if(o){TH.forEach(t=>{if(!o.includes(t)&&!x.includes(t))o.push(t)});if(!o.length)o=null}
+ S={a:f(d.a),w:f(d.w),o,x:o?x:[],sh:d.sh==='roc'?'roc':'lin',c:o&&Array.isArray(d.c)&&d.c.length===o.length?d.c:null}};
+function store(){if(!ls.set(KS,pack()))$('stmsg').textContent="Ce navigateur bloque le stockage local : tes réponses seront perdues en fermant la page. Utilise « Exporter » pour les garder.";}
+const nm=k=>(C.find(c=>c[0]===k)||[0,k])[1];
+function hist(){const H=ls.get(KH)||[];if(!H.length){$('hist').innerHTML='';return}
+ $('hist').innerHTML='<h3>Historique</h3><p class="meta">Chaque sauvegarde fige ton classement du moment. Compare-les pour voir si ta position a bougé.</p>'+H.map((e,i)=>{const p=H[i+1];let mv='';
+  if(p){const pr=Object.fromEntries(p.ok.map(([k],j)=>[k,j]));const ch=e.ok.slice(0,6).map(([k],j)=>[k,j,pr[k]]).filter(([,j,o])=>o!=null&&o!==j);
+   mv=p.ok[0]&&e.ok[0]&&p.ok[0][0]!==e.ok[0][0]?`<p class="mv"><b>Nouveau n°1 :</b> ${esc(nm(e.ok[0][0]))} (avant : ${esc(nm(p.ok[0][0]))})</p>`:'';
+   if(ch.length)mv+=`<p class="mv">Depuis la sauvegarde précédente : ${ch.map(([k,j,o])=>`${esc(nm(k))} <span class="${o>j?'up':'dn'}">${o>j?'▲':'▼'} ${o+1}e → ${j+1}e</span>`).join(' · ')}</p>`}
+  return `<div class="he"><div class="hd"><span>${esc(new Date(e.d).toLocaleString('fr-FR',{dateStyle:'medium',timeStyle:'short'}))}</span><span class="meta">${e.n} réponses${e.o?` · priorités : ${esc(e.o.slice(0,3).join(' > '))}`:''}</span></div><ol>${e.ok.slice(0,5).map(([k,a])=>`<li>${esc(nm(k))} · ${a} %</li>`).join('')}</ol>${mv}<button data-h="load" data-i="${i}">Recharger ces réponses</button><button data-h="del" data-i="${i}">Supprimer</button></div>`}).join('');}
+$('hsave').addEventListener('click',()=>{if(!LAST){alertMsg('Réponds d\'abord à quelques questions.');return}const H=ls.get(KH)||[];H.unshift({d:Date.now(),n:LAST.n,ok:LAST.ok,o:S.o?S.o.slice():null,s:pack()});if(!ls.set(KH,H.slice(0,50)))alertMsg('Impossible d\'enregistrer : stockage local bloqué.');else alertMsg('Résultat enregistré dans l\'historique.');hist()});
+function alertMsg(t){const m=$('stmsg');m.textContent=t;m.style.color='var(--acc)';setTimeout(()=>{m.style.color='';m.textContent="Tes réponses et priorités sont gardées automatiquement dans ce navigateur (stockage local), sur cet appareil seulement. Rien n'est envoyé. L'export sert à les transférer sur un autre appareil ou navigateur."},4000)}
+$('hist').addEventListener('click',e=>{const b=e.target.closest('button[data-h]');if(!b)return;const H=ls.get(KH)||[],i=+b.dataset.i;if(!H[i])return;
+ if(b.dataset.h==='del'){H.splice(i,1);ls.set(KH,H);hist()}else{load(H[i].s||{});paint();alertMsg('Réponses de cette sauvegarde rechargées.');scrollTo({top:0})}});
+$('exp').addEventListener('click',async()=>{const txt=JSON.stringify({app:'match-presidentielle-2027',v:1,etat:pack(),historique:ls.get(KH)||[]},null,1);
+ if(DL){try{await DL.save({filename:'mon-match-2027.json',data:txt});alertMsg('Fichier exporté.')}catch(_){alertMsg('Export annulé.')}return}
+ const blob=new Blob([txt],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mon-match-2027.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)});
+$('imp').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(d.app!=='match-presidentielle-2027')throw 0;load(d.etat||{});if(Array.isArray(d.historique)){const H=ls.get(KH)||[];const seen=new Set(H.map(x=>x.d));ls.set(KH,H.concat(d.historique.filter(x=>x&&x.d&&!seen.has(x.d))).sort((a,b)=>b.d-a.d).slice(0,50))}paint();alertMsg('Fichier importé.')}catch(_){alertMsg('Ce fichier n\'est pas un export de ce questionnaire.')}e.target.value=''});
+let DL=null;try{window.claude?.use?.('downloads')?.then(d=>{DL=d}).catch(()=>{})}catch(_){}
 function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function paint(){
+ store();hist();
  document.querySelectorAll('.ch').forEach(el=>{const q=el.dataset.q;el.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(q in S.a&&S.a[q]===+b.dataset.v)));el.querySelector('input').checked=!!S.w[q]});
  TW=twMap();prio();
  const done=Object.keys(S.a).length;$('prog').textContent=`${done} / ${Q.length} répondues`;
  const ids=Q.map(q=>q[0]).filter(id=>S.a[id]&&tw(QT[id])>0);
- if(!ids.length){$('rank').innerHTML='';$('nr').innerHTML='';$('rob').hidden=true;$('rsub').textContent="Réponds à quelques questions (autre que « sans avis ») pour voir apparaître le classement.";$('lead').textContent='';return}
+ if(!ids.length){LAST=null;$('rank').innerHTML='';$('nr').innerHTML='';$('rob').hidden=true;$('rsub').textContent="Réponds à quelques questions (autre que « sans avis ») pour voir apparaître le classement.";$('lead').textContent='';return}
  const W=weights(ids);
  const R=C.map(([k,n,p],ci)=>{const {acc,cov}=score(ids,W,ci);let ag=[],dg=[],un=0;
   ids.forEach(id=>{const x=QI[id][ci];const t=Q.find(q=>q[0]===id)[1];if(!x)un++;else if(x===S.a[id])ag.push(t);else dg.push(t)});
@@ -460,18 +512,20 @@ function paint(){
  if(N&&ok.length){const p=pf(ok[0].k);$('rob').hidden=false;$('rob').innerHTML=`<b>Robustesse :</b> ${esc(ok[0].n)} arrive en tête dans ${p} % des 400 tirages de questions. `+(p>=70?'Résultat assez stable.':p>=40?'Résultat fragile : quelques questions peuvent le faire basculer.':'Résultat très fragile : le classement dépend surtout du choix des questions. Regarde le détail par thème.')}else $('rob').hidden=true;
  $('lead').textContent=ok.length?`En tête : ${ok[0].n} (${Math.round(ok[0].acc*100)} % d'accord)`:'';
  const row=(r,i)=>{const pc=Math.round(r.acc*100),cv=Math.round(r.cov*100),c=pc>=50?'var(--ok)':'var(--ko)';const p=pf(r.k);
-  return`<div class="row"><div class="rh"><span>${i!=null?`<span class="rk">${i+1}.</span>`:''}<a href="#f-${r.k}" style="color:inherit">${esc(r.n)}</a> <span class="meta">${esc(r.p)}</span></span><span>${r.ag.length+r.dg.length?pc+' % d\'accord':'—'}</span></div>`+
+  return`<div class="row"><div class="rh"><span>${i!=null?`<span class="rk">${i+1}.</span>`:''}<a href="#f-${r.k}" style="color:inherit">${esc(r.n)}</a> <span class="meta">${esc(r.p)}</span>${posB(r.k)}</span><span>${r.ag.length+r.dg.length?pc+' % d\'accord':'—'}</span></div>`+
   `<div class="bar"><i style="left:0;width:${pc}%;background:${c}"></i></div><div class="cov" title="Couverture"><i style="width:${cv}%"></i></div>`+
   `<div class="meta">${r.ag.length} accord${r.ag.length>1?'s':''} · ${r.dg.length} désaccord${r.dg.length>1?'s':''} · position inconnue sur ${r.un} · couverture ${cv} %${p!=null&&i!=null&&p>0?` · 1er dans ${p} % des tirages`:''}</div>`+
   `<details><summary>Détail</summary><div class="tb">${r.th.map(([t,a,kn,n])=>`<span>${esc(t)} <span class="meta">(${kn}/${n} connues)</span></span><b style="color:${a==null?'var(--mut)':a>=50?'var(--ok)':'var(--ko)'}">${a==null?'—':a+' %'}</b>`).join('')}</div>${r.ag.length?`<p class="ag"><b>D'accord :</b> ${r.ag.map(esc).join(' · ')}</p>`:''}${r.dg.length?`<p class="dg"><b>En désaccord :</b> ${r.dg.map(esc).join(' · ')}</p>`:''}</details></div>`};
+ LAST={n:ids.length,ok:ok.map(r=>[r.k,Math.round(r.acc*100)])};
  $('rank').innerHTML=ok.map((r,i)=>row(r,i)).join('');
  $('nr').innerHTML=no.length?`<h3>Pas assez de positions connues pour être classés</h3><p class="meta">Moins de 4 positions connues ou couverture sous 25 % sur tes réponses.</p>`+no.map(r=>row(r,null)).join(''):'';
 }
 $('qs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const q=b.parentElement.dataset.q,v=+b.dataset.v;if(S.a[q]===v)delete S.a[q];else S.a[q]=v;paint()});
 $('qs').addEventListener('change',e=>{const q=e.target.dataset.w;if(!q)return;if(e.target.checked)S.w[q]=1;else delete S.w[q];paint()});
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#f-"]');if(a){const d=document.getElementById(a.getAttribute('href').slice(1));if(d)d.open=true}});
-$('reset').addEventListener('click',()=>{S={a:{},w:{},o:null,x:[],sh:'lin',c:null};paint();scrollTo({top:0})});
-const start=d=>{if(d&&d.a)S={a:d.a,w:d.w||{},o:d.o||null,x:d.x||[],sh:d.sh||'lin',c:d.c||null};paint()};
+$('reset').addEventListener('click',()=>{if(!confirmReset())return;S={a:{},w:{},o:null,x:[],sh:'lin',c:null};paint();scrollTo({top:0})});
+let armed=0;function confirmReset(){if(armed&&Date.now()-armed<4000){armed=0;$('reset').textContent='Effacer mes réponses';return true}armed=Date.now();$('reset').textContent='Confirmer : tout effacer ?';setTimeout(()=>{if(armed){armed=0;$('reset').textContent='Effacer mes réponses'}},4000);return false}
+const start=d=>{const sv=ls.get(KS);if(d&&d.a&&Object.keys(d.a).length)load(d);else if(sv)load(sv);paint()};
 window.claude?.hot?.snapshot(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
