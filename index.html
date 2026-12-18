@@ -28,7 +28,7 @@ header p{margin:10px 0 0;max-width:62ch;font-size:17px}
 </style>
 <header><div class="w">
 <h1>Qui est le moins éloigné de mes valeurs ?</h1>
-<p>Pour chaque mesure, réponds <b>c'est bien</b>, <b>pas bien</b> ou <b>sans avis</b>. Coche <b>important</b> pour la compter double, règle le poids de chaque thème en bas de page, et ouvre « Qui défend quoi ? » pour repérer les mesures qui fâchent. Le classement donne ton taux d'accord avec chaque candidat, calculé seulement sur les mesures où sa position est connue.</p>
+<p>Pour chaque mesure, réponds <b>c'est bien</b>, <b>pas bien</b> ou <b>sans avis</b>. Coche <b>important</b> pour la compter double, classe tes thèmes prioritaires en haut de page, et ouvre « Qui défend quoi ? » pour repérer les mesures qui fâchent. Le classement donne ton taux d'accord avec chaque candidat, calculé seulement sur les mesures où sa position est connue.</p>
 <span class="priv">Calcul 100 % dans ton navigateur · aucune requête externe · rien n'est enregistré ni envoyé</span>
 </div></header>
 
@@ -57,6 +57,16 @@ main{padding:10px 0 30px}
 .det{margin:-4px 0 4px;font-size:14px}.det summary{color:var(--mut);cursor:pointer;min-height:32px;display:flex;align-items:center}.det p{margin:4px 0;color:var(--ink);max-width:75ch}.det .ds{color:var(--mut);font-size:13px}.det .ds a{color:inherit}
 .who{margin:-4px 0 10px;font-size:14px}.who summary{color:var(--mut);cursor:pointer;min-height:32px;display:flex;align-items:center}.who p{margin:2px 0;color:var(--ink)}.pp{color:var(--ok)}.cc{color:var(--ko)}
 </style>
+<section id="prio"><div class="w">
+<h2>1. Tes priorités <span class="meta">(facultatif)</span></h2>
+<p class="meta">Classe les thèmes du plus important au moins important : glisse-les, ou utilise les flèches. Chaque thème reçoit un coefficient, que tu peux ajuster à la main. Envoie sous la ligne ceux qui ne comptent pas pour toi. Sans classement, tous les thèmes pèsent pareil. Tu peux y revenir à tout moment : le résultat se met à jour.</p>
+<ol id="pl"></ol>
+<div class="pz">Ne comptent pas</div>
+<ul id="px"></ul>
+<div class="pc"><span>Écart entre priorités :</span><label><input type="radio" name="sh" value="lin"> doux</label><label><input type="radio" name="sh" value="roc"> marqué</label><button id="rebal" type="button" hidden>Rééquilibrer</button><button id="preset" type="button">Tous égaux</button></div>
+<p class="meta" id="pw"></p>
+</div></section>
+<h2 class="w" style="margin-top:10px">2. Les mesures</h2>
 <main class="w" id="qs"></main>
 
 <style>
@@ -76,6 +86,13 @@ main{padding:10px 0 30px}
 #tw select{font:inherit;min-height:36px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 .rob{font-size:15px;margin:0 0 14px;padding:10px 14px;border-left:4px solid var(--acc);background:var(--bg)}
 .tb{font-size:14px;margin:4px 0;display:grid;grid-template-columns:1fr auto;gap:2px 12px;max-width:520px}
+#prio{padding:24px 0 10px;border-bottom:1px solid var(--line)}#prio h2{font-size:clamp(26px,4.5vw,36px);margin-bottom:6px}
+#pl,#px{list-style:none;margin:10px 0;padding:0;max-width:560px}#px{min-height:44px;border:1.5px dashed var(--line);border-radius:10px;padding:4px}
+.pi{display:flex;align-items:center;gap:8px;padding:6px 8px;margin:4px 0;border:1px solid var(--line);border-radius:10px;background:var(--card);cursor:grab}
+.pi.dg{opacity:.4}.pi .n{font-weight:700;color:var(--acc);width:1.6em}.pi .t{flex:1}.pi .w{font-size:13px;color:var(--mut);display:flex;align-items:center;gap:4px}.pi .w input{width:4.2em;min-height:36px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:0 4px}
+.pi button{min-width:40px;min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.pz{font-size:13px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;max-width:560px;border-top:2px solid var(--mut);padding-top:6px;margin-top:6px}
+.pc{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:8px 0}.pc button{min-height:40px;padding:0 14px;border-radius:8px;border:1.5px solid var(--ink);background:none;color:var(--ink)}
 .nr{margin-top:18px}.nr h3{font-size:22px;margin-bottom:4px}
 .meta{font-size:14px;color:var(--mut)}
 details{margin-top:6px}summary{cursor:pointer;font-size:14px;color:var(--acc);font-weight:600;min-height:32px;display:flex;align-items:center}
@@ -86,7 +103,7 @@ details{margin-top:6px}summary{cursor:pointer;font-size:14px;color:var(--acc);fo
 <section id="res"><div class="w">
 <h2>Ton classement</h2>
 <p class="sub" id="rsub">Réponds à quelques questions pour voir apparaître le classement.</p>
-<details id="tw" open><summary>Poids des thèmes</summary><p class="meta" style="margin:4px 0 0">Par défaut, chaque thème pèse autant, quel que soit son nombre de questions. Monte ceux qui comptent pour toi, mets « ignorer » pour les écarter.</p><div class="g" id="twg"></div><label style="margin-top:10px;justify-content:flex-start"><input type="checkbox" id="bal" checked> Équilibrer les thèmes (sinon un thème à 12 questions pèse 4 fois plus qu'un thème à 3)</label></details>
+<p class="meta" style="margin:0 0 10px"><a href="#prio">Modifier mes priorités ↑</a> <span id="prs"></span></p>
 <p class="rob" id="rob" hidden></p>
 <div id="rank"></div>
 <div class="nr" id="nr"></div>
@@ -127,7 +144,7 @@ footer p{margin:0 0 10px;max-width:75ch}
 <footer><div class="w">
 <h3>Méthode et limites</h3>
 <p><b>Taux d'accord</b> : parmi les mesures où tu as un avis <i>et</i> où la position du candidat est connue, la part (pondérée) où vous êtes du même côté. Un candidat qui a beaucoup de propositions n'est donc pas avantagé : il est jugé sur le même principe qu'un candidat qui en a peu.</p>
-<p><b>Poids</b> : « important » compte double. Avec « équilibrer les thèmes », chaque thème pèse le poids que tu lui donnes, réparti entre les questions auxquelles tu as répondu dans ce thème.</p>
+<p><b>Priorités</b> : sans classement, chaque thème pèse pareil, quel que soit son nombre de questions. Avec un classement, le poids vient du rang. En écart « doux », il baisse régulièrement (sur 10 thèmes : 100 %, 90 %, 80 %…). En écart « marqué », c'est la méthode des poids centroïdes, courante en aide à la décision : les premiers thèmes pèsent nettement plus (sur 10 thèmes : 100 %, 66 %, 49 %…). Tu peux aussi saisir les coefficients à la main ; « Rééquilibrer » les recalcule à partir de l'ordre. Dans chaque thème, le poids se répartit entre tes réponses ; « important » compte double à l'intérieur du thème.</p>
 <p><b>Couverture</b> : la part de tes réponses (pondérée) pour lesquelles on connaît la position du candidat. Sous 25 % ou moins de 4 positions connues, le candidat n'est pas classé : trop peu de données pour comparer.</p>
 <p><b>Robustesse</b> : le classement est recalculé 400 fois en tirant au hasard, avec remise, des questions parmi tes réponses. Si le premier ne gagne que dans une petite part des tirages, ton résultat dépend beaucoup du choix des questions : regarde alors le détail par thème.</p>
 <p><b>Positions</b> simplifiées à partir des programmes et déclarations connus au 17 décembre 2026 (programmes officiels, Public Sénat, France 24, franceinfo, comparateurs de programmes). Plusieurs programmes sont incomplets : un 0 signifie « on ne sait pas », pas « neutre ». Riner n'a quasiment rien publié. Zemmour n'a pas encore publié de programme 2027 complet : ses positions reprennent surtout celles de 2022. Les mesures très propres à un candidat (gaz de schiste, VIe République, convention citoyenne…) ne départagent que lui des autres : les autres sont à 0 faute de position déclarée. Le Pen : son « impôt sur la fortune financière » est compté comme un oui à l'ISF. Mélenchon inclut l'accord avec Les Écologistes (validé le 13 décembre 2026).</p>
@@ -177,14 +194,15 @@ const T=[
 ["Retraites",[
 ["q11","Retraite à 60–62 ans","Revenir sur la réforme de 2023 et avancer l'âge de départ.",[1,0,1,-1,-1,-1,-1,1,-1,0,0,0,0,0,0,-1]],
 ["q12","Une part de retraite par capitalisation","Compléter la répartition par une épargne retraite investie, individuelle ou collective.",[-1,-1,-1,1,1,0,1,1,0,1,0,0,0,0,0,1]]]],
-["Écologie et énergie",[
+["Climat et énergie",[
 ["q13","Relancer le nucléaire","Prolonger les centrales et construire de nouveaux réacteurs EPR.",[-1,1,1,1,1,1,1,1,1,0,1,1,1,0,0,0]],
 ["q14","Plan public massif pour sortir des énergies fossiles","Des centaines de milliards d'investissements verts sur le quinquennat.",[1,1,0,0,0,-1,-1,-1,-1,0,1,-1,0,0,0,0]],
-["q15","Interdire l'élevage intensif","Sortir des fermes-usines et de l'agriculture intensive.",[1,0,0,-1,-1,-1,-1,-1,-1,0,0,0,0,1,0,0]],
 ["q16","Supprimer les zones à faibles émissions (ZFE)","Fin des restrictions de circulation pour les véhicules les plus polluants en ville.",[-1,-1,-1,0,0,1,1,1,1,0,0,1,0,0,0,0]],
 ["q17","Supprimer le DPE et les interdictions de louer","Fin des passoires thermiques interdites à la location.",[-1,-1,0,0,0,1,1,1,1,0,0,1,0,0,0,0]],
 ["q26","Autoriser l'exploitation du gaz de schiste en France","Lever l'interdiction de la fracturation hydraulique en vigueur depuis 2011.",[-1,-1,0,0,0,0,1,0,0,0,0,0,0,0,0,0]],
-["q27","Stopper l'éolien et le solaire","Moratoire sur les nouveaux parcs ou fin de tout soutien public aux renouvelables.",[-1,-1,0,-1,-1,1,1,1,1,0,-1,0,0,0,0,0]],
+["q27","Stopper l'éolien et le solaire","Moratoire sur les nouveaux parcs ou fin de tout soutien public aux renouvelables.",[-1,-1,0,-1,-1,1,1,1,1,0,-1,0,0,0,0,0]]]],
+["Agriculture, eau et animaux",[
+["q15","Interdire l'élevage intensif","Sortir des fermes-usines et de l'agriculture intensive.",[1,0,0,-1,-1,-1,-1,-1,-1,0,0,0,0,1,0,0]],
 ["q30","Interdire glyphosate et néonicotinoïdes, réduire fortement les pesticides","Plutôt que l'usage « raisonné » et l'autorisation des nouvelles techniques génomiques.",[1,1,0,0,-1,-1,-1,-1,-1,0,1,0,0,1,0,0]],
 ["q31","Retirer le principe de précaution de la Constitution","Pour lever des freins à l'innovation, au prix de moins de garde-fous sanitaires et environnementaux.",[-1,-1,0,0,0,0,1,0,0,0,0,0,0,0,0,0]],
 ["q32","Moratoire de 10 ans sur les méga-bassines","Geler les grandes retenues d'eau pour l'irrigation agricole.",[1,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0]]]],
@@ -348,7 +366,7 @@ const SPEC={"mel": [["France 24 – le programme LFI 2027 (6 nov. 2026)", "https
 const COMP=[["PresiTracker 2027", "https://presitracker2027.fr/candidats/", {"mel": "melenchon", "glu": "glucksmann", "rou": "roussel", "att": "attal", "phi": "philippe", "ret": "retailleau", "lis": "lisnard", "lep": "lepen", "zem": "zemmour", "rin": "riner", "vil": "villepin", "nda": "dupontaignan", "pol": "polony", "art": "arthaud", "ass": "asselineau", "ber": "bertrand"}], ["2027.help", "https://2027.help/candidates/", {"mel": "jean-luc-melenchon", "glu": "raphael-glucksmann", "rou": "fabien-roussel", "att": "gabriel-attal", "phi": "edouard-philippe", "ret": "bruno-retailleau", "lis": "david-lisnard", "lep": "marine-le-pen", "zem": "eric-zemmour", "rin": "teddy-riner", "vil": "dominique-de-villepin", "nda": "nicolas-dupont-aignan", "pol": "natacha-polony", "art": "nathalie-arthaud", "ass": "francois-asselineau", "ber": "xavier-bertrand"}], ["Repère 2027", "https://repere2027.fr/candidats/", {"mel": "jean-luc-melenchon/", "glu": "raphael-glucksmann/", "rou": "fabien-roussel/", "att": "gabriel-attal/", "phi": "edouard-philippe/", "ret": "bruno-retailleau/", "lis": "david-lisnard/", "lep": "marine-le-pen/", "zem": "eric-zemmour/", "rin": "teddy-riner/", "vil": "dominique-de-villepin/", "nda": "nicolas-dupont-aignan/", "pol": "natacha-polony/", "art": "nathalie-arthaud/", "ass": "francois-asselineau/"}], ["Programmes-2027", "https://programmes-2027.fr/candidats/", {"mel": "melenchon/", "glu": "glucksmann/", "rou": "roussel/", "att": "attal/", "phi": "philippe/", "ret": "retailleau/", "lis": "lisnard/", "lep": "le-pen/", "zem": "zemmour/", "vil": "villepin/", "nda": "dupont-aignan/", "art": "arthaud/", "ber": "bertrand/"}], ["Prési2027", "https://presi2027.fr/candidat/", {"mel": "melenchon", "glu": "glucksmann", "rou": "roussel", "att": "attal", "phi": "philippe", "ret": "retailleau", "lis": "lisnard", "lep": "lepen", "zem": "zemmour", "vil": "devillepin", "nda": "dupont-aignan", "art": "arthaud", "ass": "asselineau", "ber": "bertrand"}], ["L'Hémicycle", "https://lhemicycle.com/candidat/", {"mel": "jean-luc-melenchon/", "glu": "raphael-glucksmann/", "rou": "fabien-roussel/", "att": "gabriel-attal/", "phi": "edouard-philippe/", "ret": "bruno-retailleau/", "lis": "david-lisnard/", "lep": "marine-le-pen/", "zem": "eric-zemmour/", "rin": "teddy-riner/", "vil": "dominique-de-villepin/", "nda": "nicolas-dupont-aignan/", "pol": "natacha-polony/", "art": "nathalie-arthaud/"}]];
 const THEME=["Autres comparateurs et comparatifs par thème", [["Présidentielle France – tous les candidats, sondages, programmes publiés ou non", "https://presidentielle-france.fr/candidats/", "comparateur"], ["franceinfo – portraits des 37 candidats déclarés", "https://www.franceinfo.fr/elections/presidentielle/portraits-qui-sont-les-candidats-declares-a-l-election-presidentielle-de-2027_8208032.html", "presse"], ["Poligraph – liste à jour des candidatures", "https://poligraph.fr/elections/presidentielle-2027/candidats", "comparateur"], ["Votons 2027 – programmes par thème", "https://votons-2027.fr/", "comparateur"], ["Élyséescope – propositions par thème", "https://www.elyseescope.com/", "comparateur"], ["Swipe ton vote – liste des candidats", "https://swipetonvote.fr/blog/candidats-presidentielle-2027-liste-complete", "comparateur"], ["Datan – votes des députés et des groupes à l'Assemblée", "https://datan.fr/", "comparateur"], ["HowTheyVote.eu – votes au Parlement européen", "https://howtheyvote.eu/", "comparateur"], ["Agriculture et élevage – positions des candidats", "https://www.sondages-presidentielle2027.fr/themes/agriculture-presidentielle-2027.html", "comparateur"], ["L'Hémicycle – agriculture et alimentation", "https://lhemicycle.com/theme/agriculture/", "comparateur"], ["Nous sommes vivants – notes écologiques (Capacity Score)", "https://noussommesvivants.co/programme-ecologique-villepin-capacity-score/", "engagé"], ["Cercle de l'Épargne – fiscalité de l'épargne", "https://cercledelepargne.com/coin-de-la-campagne-le-point-sur-le-dossier-de-lepargne", "comparateur"], ["Nokxi Hub – ISF et IFI", "https://www.nokxihub.com/presidentielle-2027/isf-ifi/", "comparateur"], ["France Transactions – impôts, successions, patrimoine", "https://www.francetransactions.com/actus/actualites-socio-economiques/presidentielle-2027-impot-fiscalite.html", "comparateur"], ["Info.gouv – calendrier officiel de l'élection", "https://www.info.gouv.fr/actualite/presidentielle-2027-date-a-retenir-et-informations-cles", "officiel"]]];
 const OTHERS=[["Delphine Batho", "Génération écologie", "batho"], ["Olivier Becht", "sans étiquette", "becht"], ["Augustin Billetdoux", "sans étiquette", ""], ["Juan Branco", "Les Ruches", "branco"], ["Bernard Cazeneuve", "La Convention", "cazeneuve"], ["Joël Chevé", "La France adulte", ""], ["Christian Collovati", "sans étiquette", ""], ["Sylvain Durif", "sans étiquette", "durif"], ["Clara Egger", "Solution démocratique", "egger"], ["Anasse Kazib", "Révolution permanente", "kazib"], ["Selma Labib", "NPA-Révolutionnaires", "labib"], ["Francis Lalanne", "sans étiquette", "lalanne"], ["Jean Lassalle", "Résistons", "lassalle"], ["Jean-François Legendre", "À nous maintenant", "legendre"], ["Mira Markovic", "Parti animaliste", "markovic"], ["Benoît Mathieu", "sans étiquette", "mathieu"], ["Antoine Mikolajczak", "Équinoxe", "mikolajczak"], ["Manolo Mlekuz", "Trajectoire", "mlekuz"], ["Florian Philippot", "Les Patriotes", "philippot"], ["Gilles Platret", "divers droite", "platret"], ["Erwan Rohou", "Mouvement écologiste indépendant", "rohou"]];
-let S={a:{},w:{},t:{},bal:true};
+let S={a:{},w:{},o:null,x:[],sh:'lin',c:null};
 const $=i=>document.getElementById(i);
 const who=(P,v)=>C.filter((c,i)=>P[i]===v).map(c=>c[1]).join(', ')||'personne parmi les candidats suivis';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
@@ -372,19 +390,47 @@ $('fiches').innerHTML=C.map(([k,n,p],ci)=>{const F=FICHES[k];if(!F)return'';
 $('srcid').innerHTML=SRCINFO.map(([n,t,u])=>`<li><b>${esc(n)}</b> : ${esc(t)} <a class="s" href="${esc(u)}" target="_blank" rel="noopener noreferrer">source</a></li>`).join('');
 $('engid').innerHTML=ENGAGES.map(([n,t])=>`<li><b>${esc(n)}</b> : ${esc(t)}</li>`).join('');
 const TH=T.map(t=>t[0]),QT={};T.forEach(([n,qs])=>qs.forEach(q=>QT[q[0]]=n));
-const WL=[[0,'ignorer'],[1,'normal'],[2,'×2'],[3,'×3']];
-$('twg').innerHTML=T.map(([n,qs],i)=>`<label>${esc(n)} <span class="meta">(${qs.length} q.)</span><select data-t="${i}">${WL.map(([v,l])=>`<option value="${v}"${v===1?' selected':''}>${l}</option>`).join('')}</select></label>`).join('');
-$('twg').addEventListener('change',e=>{const i=e.target.dataset.t;if(i==null)return;const v=+e.target.value;if(v===1)delete S.t[TH[i]];else S.t[TH[i]]=v;paint()});
-$('bal').addEventListener('change',e=>{S.bal=e.target.checked;paint()});
-const tw=n=>S.t[n]??1;
+function autoC(n){return Array.from({length:n},(_,r)=>{if(S.sh==='roc'){let s=0;for(let k=r+1;k<=n;k++)s+=1/k;let s1=0;for(let k=1;k<=n;k++)s1+=1/k;return Math.round(s/s1*100)}return Math.round((n-r)/n*100)})}
+const coefs=()=>S.c&&S.c.length===S.o.length?S.c:autoC(S.o.length);
+function twMap(){const m={};if(!S.o){TH.forEach(n=>m[n]=1);return m}const c=coefs();S.o.forEach((t,r)=>m[t]=c[r]/100);S.x.forEach(t=>m[t]=0);return m}
+let TW={};const tw=n=>TW[n]??1;
+function ensure(){if(!S.o){S.o=TH.slice();S.x=[]}}
+function prio(){
+ const it=(t,i,ex)=>`<li class="pi" draggable="true" data-t="${esc(t)}"><span class="n">${ex?'–':i+1}</span><span class="t">${esc(t)}</span>${!ex&&S.o_set?`<label class="w">coef <input type="number" min="0" max="100" step="5" value="${coefs()[i]}" data-c="${i}" aria-label="Coefficient de ${esc(t)}"></label>`:''}${ex?`<button data-a="in" aria-label="Remettre ${esc(t)} dans le classement">↑</button>`:`<button data-a="up" aria-label="Monter ${esc(t)}"${i?'':' disabled'}>↑</button><button data-a="dn" aria-label="Descendre ${esc(t)}">↓</button>`}</li>`;
+ S.o_set=!!S.o;const ord=S.o||TH;
+ $('pl').innerHTML=ord.map((t,i)=>it(t,i,false)).join('');$('px').innerHTML=S.x.map(t=>it(t,0,true)).join('')||'<li class="meta" style="padding:8px">Glisse ici un thème, ou descends-le sous le dernier.</li>';
+ document.querySelectorAll('input[name=sh]').forEach(r=>r.checked=r.value===S.sh);
+ $('pw').textContent=S.o?(S.c?'Coefficients modifiés à la main. « Rééquilibrer » les recalcule à partir de l\'ordre.':'Coefficients calculés à partir de l\'ordre (100 = ton thème n°1). Tu peux les modifier : la liste se retrie selon tes chiffres, et 0 envoie le thème dans « ne compte pas ».'):'Aucun classement : tous les thèmes pèsent pareil. Déplace un thème pour commencer.';$('rebal').hidden=!S.c;
+ $('prs').textContent=S.o?`Ordre : ${S.o.slice(0,3).join(' > ')}${S.o.length>3?' > …':''}`:'(tous les thèmes pèsent pareil)';}
+function mv(t,a){ensure();const i=S.o.indexOf(t);
+ if(a==='up'&&i>0)[S.o[i-1],S.o[i]]=[S.o[i],S.o[i-1]];
+ else if(a==='dn'){if(i===S.o.length-1){S.o.splice(i,1);S.x.push(t);if(S.c)S.c.pop()}else [S.o[i+1],S.o[i]]=[S.o[i],S.o[i+1]]}
+ else if(a==='in'){S.x=S.x.filter(x=>x!==t);S.o.push(t);if(S.c)S.c.push(Math.max(5,S.c[S.c.length-1]||5))}
+ if(!S.o.length){S.o.push(S.x.shift());S.c=null}paint()}
+$('prio').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(b)mv(b.closest('.pi').dataset.t,b.dataset.a)});
+$('prio').addEventListener('change',e=>{if(e.target.name==='sh'){ensure();S.sh=e.target.value;S.c=null;paint();return}
+ const ci=e.target.dataset.c;if(ci!=null){ensure();let c=coefs().slice(),v=Math.max(0,Math.min(100,Math.round(+e.target.value||0)));c[+ci]=v;
+  let pr=S.o.map((t,k)=>[t,c[k]]).sort((a,b)=>b[1]-a[1]);const z=pr.filter(p=>p[1]===0).map(p=>p[0]);pr=pr.filter(p=>p[1]>0);
+  if(!pr.length){pr=[[z.shift(),5]]}S.o=pr.map(p=>p[0]);S.c=pr.map(p=>p[1]);S.x=S.x.concat(z);paint()}});
+$('preset').addEventListener('click',()=>{S.o=null;S.x=[];S.c=null;paint()});
+$('rebal').addEventListener('click',()=>{S.c=null;paint()});
+let drg=null;
+$('prio').addEventListener('dragstart',e=>{const li=e.target.closest('.pi');if(!li)return;drg=li.dataset.t;li.classList.add('dg');e.dataTransfer.effectAllowed='move'});
+$('prio').addEventListener('dragend',()=>{drg=null;document.querySelectorAll('.pi.dg').forEach(x=>x.classList.remove('dg'))});
+$('prio').addEventListener('dragover',e=>{if(drg&&e.target.closest('#pl,#px'))e.preventDefault()});
+$('prio').addEventListener('drop',e=>{if(!drg)return;e.preventDefault();ensure();const t=drg,n0=S.o.length;S.o=S.o.filter(x=>x!==t);S.x=S.x.filter(x=>x!==t);
+ const tgt=e.target.closest('.pi'),inX=!!e.target.closest('#px');
+ if(inX){const k=tgt?S.x.indexOf(tgt.dataset.t):-1;k<0?S.x.push(t):S.x.splice(k,0,t)}
+ else{const k=tgt?S.o.indexOf(tgt.dataset.t):-1;if(k<0)S.o.push(t);else{const r=tgt.getBoundingClientRect();S.o.splice(e.clientY>r.top+r.height/2?k+1:k,0,t)}}
+ if(!S.o.length)S.o.push(S.x.shift());if(S.c&&S.o.length!==n0){const c=S.c.slice();while(c.length>S.o.length)c.pop();while(c.length<S.o.length)c.push(Math.max(5,c[c.length-1]||5));S.c=c}paint()});
 function weights(ids){const base={},sum={};ids.forEach(id=>{const b=S.w[id]?2:1,n=QT[id];base[id]=b;sum[n]=(sum[n]||0)+b});
- const W={};ids.forEach(id=>{const n=QT[id];W[id]=tw(n)*base[id]/(S.bal?sum[n]:1)});return W}
+ const W={};ids.forEach(id=>{const n=QT[id];W[id]=tw(n)*base[id]/sum[n]});return W}
 function score(ids,W,ci){let ag=0,kn=0,all=0;ids.forEach(id=>{const w=W[id];if(!w)return;all+=w;const p=QI[id][ci];if(!p)return;kn+=w;if(p===S.a[id])ag+=w});return{acc:kn?ag/kn:0,cov:all?kn/all:0}}
 const QI={};Q.forEach(q=>QI[q[0]]=q[3]);
 function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function paint(){
  document.querySelectorAll('.ch').forEach(el=>{const q=el.dataset.q;el.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(q in S.a&&S.a[q]===+b.dataset.v)));el.querySelector('input').checked=!!S.w[q]});
- document.querySelectorAll('#twg select').forEach(s=>s.value=String(tw(TH[s.dataset.t])));$('bal').checked=S.bal;
+ TW=twMap();prio();
  const done=Object.keys(S.a).length;$('prog').textContent=`${done} / ${Q.length} répondues`;
  const ids=Q.map(q=>q[0]).filter(id=>S.a[id]&&tw(QT[id])>0);
  if(!ids.length){$('rank').innerHTML='';$('nr').innerHTML='';$('rob').hidden=true;$('rsub').textContent="Réponds à quelques questions (autre que « sans avis ») pour voir apparaître le classement.";$('lead').textContent='';return}
@@ -414,8 +460,8 @@ function paint(){
 $('qs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const q=b.parentElement.dataset.q,v=+b.dataset.v;if(S.a[q]===v)delete S.a[q];else S.a[q]=v;paint()});
 $('qs').addEventListener('change',e=>{const q=e.target.dataset.w;if(!q)return;if(e.target.checked)S.w[q]=1;else delete S.w[q];paint()});
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#f-"]');if(a){const d=document.getElementById(a.getAttribute('href').slice(1));if(d)d.open=true}});
-$('reset').addEventListener('click',()=>{S={a:{},w:{},t:{},bal:true};paint();scrollTo({top:0})});
-const start=d=>{if(d&&d.a)S={a:d.a,w:d.w||{},t:d.t||{},bal:d.bal!==false};paint()};
+$('reset').addEventListener('click',()=>{S={a:{},w:{},o:null,x:[],sh:'lin',c:null};paint();scrollTo({top:0})});
+const start=d=>{if(d&&d.a)S={a:d.a,w:d.w||{},o:d.o||null,x:d.x||[],sh:d.sh||'lin',c:d.c||null};paint()};
 window.claude?.hot?.snapshot(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
