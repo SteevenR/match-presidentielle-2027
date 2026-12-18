@@ -43,7 +43,7 @@ header p{margin:10px 0 0;max-width:62ch;font-size:17px}
 
 <style>
 main{padding:10px 0 30px}
-.th{margin:30px 0 8px;font-size:28px}
+.th{margin:30px 0 8px;font-size:28px}.thd{color:var(--mut);margin:0 0 8px;max-width:75ch}
 .q{border-top:1px solid var(--line);padding:16px 0}
 .q h3{font-family:inherit;font-stretch:normal;font-weight:600;font-size:17px;line-height:1.35}
 .q p{margin:4px 0 10px;color:var(--mut);font-size:15px}
@@ -59,7 +59,7 @@ main{padding:10px 0 30px}
 </style>
 <section id="prio"><div class="w">
 <h2>1. Tes priorités <span class="meta">(facultatif)</span></h2>
-<p class="meta">Classe les thèmes du plus important au moins important : glisse-les, ou utilise les flèches. Chaque thème reçoit un coefficient, que tu peux ajuster à la main. Envoie sous la ligne ceux qui ne comptent pas pour toi. Sans classement, tous les thèmes pèsent pareil. Tu peux y revenir à tout moment : le résultat se met à jour.</p>
+<p class="meta">Classe les thèmes du plus important au moins important (touche un thème pour voir ce qu'il contient) : glisse-les, ou utilise les flèches. Chaque thème reçoit un coefficient, que tu peux ajuster à la main. Envoie sous la ligne ceux qui ne comptent pas pour toi. Sans classement, tous les thèmes pèsent pareil. Tu peux y revenir à tout moment : le résultat se met à jour.</p>
 <ol id="pl"></ol>
 <div class="pz">Ne comptent pas</div>
 <ul id="px"></ul>
@@ -89,7 +89,7 @@ main{padding:10px 0 30px}
 #prio{padding:24px 0 10px;border-bottom:1px solid var(--line)}#prio h2{font-size:clamp(26px,4.5vw,36px);margin-bottom:6px}
 #pl,#px{list-style:none;margin:10px 0;padding:0;max-width:560px}#px{min-height:44px;border:1.5px dashed var(--line);border-radius:10px;padding:4px}
 .pi{display:flex;align-items:center;gap:8px;padding:6px 8px;margin:4px 0;border:1px solid var(--line);border-radius:10px;background:var(--card);cursor:grab}
-.pi.dg{opacity:.4}.pi .n{font-weight:700;color:var(--acc);width:1.6em}.pi .t{flex:1}.pi .w{font-size:13px;color:var(--mut);display:flex;align-items:center;gap:4px}.pi .w input{width:4.2em;min-height:36px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:0 4px}
+.pi.dg{opacity:.4}.pi .n{font-weight:700;color:var(--acc);width:1.6em;align-self:flex-start;padding-top:8px}.pi .t{flex:1;margin:0}.pi .t>summary{color:var(--ink);font-size:16px;font-weight:600;min-height:40px}.pi .t>summary::after{content:" ⓘ";color:var(--mut);font-weight:400}.pi .t p{margin:2px 0 4px}.pq{margin:0 0 6px;padding-left:18px;font-size:13px;color:var(--mut)}.pi{align-items:flex-start}.pi .w,.pi button{margin-top:2px}.pi .w{font-size:13px;color:var(--mut);display:flex;align-items:center;gap:4px}.pi .w input{width:4.2em;min-height:36px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:0 4px}
 .pi button{min-width:40px;min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 .pz{font-size:13px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;max-width:560px;border-top:2px solid var(--mut);padding-top:6px;margin-top:6px}
 .pc{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:8px 0}.pc button{min-height:40px;padding:0 14px;border-radius:8px;border:1.5px solid var(--ink);background:none;color:var(--ink)}
@@ -178,13 +178,13 @@ const T=[
 ["q3","Rétablir un impôt sur la fortune","ISF dès 1 à 1,3 M€ de patrimoine net (volet climatique chez LFI, patrimoine financier chez le RN).",[1,0,1,-1,-1,-1,-1,1,-1,0,1,1,0,0,0,-1]],
 ["q4","Taxer les très grandes fortunes et les gros héritages","Taxe Zucman : 2 % par an au-delà de 100 M€, successions plus progressives.",[1,1,1,-1,-1,-1,-1,0,-1,0,1,0,0,1,0,-1]],
 ["q5","Supprimer le quotient conjugal","Chaque membre d'un couple marié ou pacsé serait imposé séparément.",[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]]]],
-["Économie, travail et État",[
+["Économie, emploi et dépenses de l'État",[
 ["q6","Baisser fortement la dépense publique","Plusieurs dizaines à centaines de milliards d'économies, non-remplacement de fonctionnaires.",[-1,-1,-1,1,1,1,1,0,1,0,0,1,0,-1,0,1]],
 ["q7","Baisser impôts et charges des entreprises et des indépendants","Impôts de production, CVAE, cotisations, impôt sur les sociétés.",[-1,0,-1,1,1,1,1,1,1,1,0,1,0,0,0,0]],
 ["q8","SMIC à 1 600–1 700 € net","Forte hausse du salaire minimum imposée par l'État.",[1,0,1,-1,-1,-1,-1,0,-1,0,0,1,0,1,0,0]],
 ["q9","Contrat de travail unique","Un seul contrat à la place du CDI et du CDD, protections qui montent avec l'ancienneté.",[-1,0,-1,0,0,0,1,0,0,0,0,0,0,0,0,0]],
 ["q10","Décentraliser fortement","Plus de pouvoirs et de moyens aux communes et aux régions, moins d'État central.",[0,0,0,0,1,1,1,-1,0,0,1,0,0,0,0,1]]]],
-["Pouvoir d'achat, travail et aides",[
+["Pouvoir d'achat, temps de travail et aides",[
 ["q29","Bloquer les prix des produits de première nécessité","Alimentation, énergie, carburant (litre bloqué à 1,70 €), encadrement des marges.",[1,0,1,0,-1,-1,-1,0,0,0,0,0,0,0,0,0]],
 ["q28","Baisser la TVA sur l'énergie et les carburants à 5,5 %","Électricité, gaz, fioul et carburants moins taxés (environ 12 Md€ par an).",[0,0,1,0,-1,0,0,1,0,0,0,0,0,0,0,0]],
 ["q45","Semaine de 32 heures","Réduire progressivement la durée légale du travail.",[1,0,0,0,-1,-1,-1,0,0,0,0,0,0,1,0,0]],
@@ -217,7 +217,7 @@ const T=[
 ["q35","Réserver ou conditionner les aides sociales aux Français","Priorité nationale (logement social, aides, emploi) ou plusieurs années de séjour et de travail exigées.",[-1,-1,0,0,0,1,1,1,1,0,0,1,0,-1,0,0]],
 ["q36","Un ministère de la « remigration »","Organiser le départ de catégories d'étrangers (délinquants, clandestins, chômeurs de longue durée).",[-1,-1,-1,0,0,0,0,0,1,0,0,0,0,-1,0,0]],
 ["q37","Confier la politique migratoire à une convention citoyenne","Des citoyens tirés au sort font des propositions, votées ensuite au Parlement.",[0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0]]]],
-["Institutions",[
+["Institutions et démocratie",[
 ["q38","Une VIe République par Assemblée constituante","Réécrire entièrement la Constitution, avec moins de pouvoir présidentiel.",[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],
 ["q39","Proportionnelle et référendum d'initiative citoyenne (RIC)","Élire les députés à la proportionnelle et permettre aux citoyens de déclencher des référendums.",[1,0,0,0,0,0,0,1,0,0,1,1,1,0,1,0]],
 ["q41","Règle d'or budgétaire dans la Constitution","Interdire de creuser le déficit au-delà d'un seuil.",[-1,0,0,1,1,1,1,1,0,0,0,0,0,0,0,1]],
@@ -231,6 +231,16 @@ const T=[
 ["q49","Augmenter fortement l'aide militaire à l'Ukraine","Y compris en saisissant les avoirs russes gelés.",[0,1,0,1,1,1,0,0,0,0,0,-1,0,-1,0,0]],
 ["q48","Service civique obligatoire pour les jeunes","Dix mois au service de la nation (EHPAD, écoles, associations), volet militaire volontaire.",[0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0]]]]];
 const Q=T.flatMap(t=>t[1]);
+const TD={"Impôts":"Qui paie l'impôt et combien : barème de l'impôt sur le revenu, taxation du capital, impôt sur la fortune, héritages, imposition des couples.",
+"Économie, emploi et dépenses de l'État":"Le niveau des dépenses publiques et du déficit, les charges des entreprises et des indépendants, le salaire minimum, les règles des contrats de travail et le partage des pouvoirs entre l'État et les collectivités.",
+"Pouvoir d'achat, temps de travail et aides":"Ce qui touche directement ton porte-monnaie et ton temps : blocage des prix, TVA sur l'énergie, durée du travail, heures sup, assurance chômage, RSA et aides sociales.",
+"Retraites":"L'âge de départ et le mode de financement des pensions (répartition, capitalisation).",
+"Climat et énergie":"Sortie des énergies fossiles, nucléaire, éolien et solaire, gaz de schiste, pollution de l'air en ville, rénovation des logements.",
+"Agriculture, eau et animaux":"Élevage intensif, pesticides, partage de l'eau (méga-bassines) et principe de précaution.",
+"Éducation":"Moyens de l'école, liberté des établissements et choix de l'école par les familles, niveau d'exigence.",
+"Sécurité et immigration":"Peines et prisons, niveau d'immigration, nationalité, accès des étrangers aux aides, expulsions.",
+"Institutions et démocratie":"Les règles du jeu politique : pouvoir du Président, mode d'élection des députés, référendums, nombre de parlementaires, âge du vote, règle d'or budgétaire dans la Constitution.",
+"Europe et monde":"Place de la France dans l'UE et l'OTAN, défense européenne, droits de douane, soutien à l'Ukraine, service national."};
 const W=s=>'https://fr.wikipedia.org/wiki/'+s;
 const FICHES={
 mel:{bio:["Sénateur de l'Essonne (1986-2000, 2004-2010), ministre délégué à l'Enseignement professionnel (2000-2002, gouvernement Jospin), député européen puis député des Bouches-du-Rhône (2017-2022). A fondé La France insoumise en 2016. Quatrième candidature (11 %, 19,6 %, 22 % aux trois précédentes).",W('Jean-Luc_Mélenchon')],
@@ -370,7 +380,7 @@ let S={a:{},w:{},o:null,x:[],sh:'lin',c:null};
 const $=i=>document.getElementById(i);
 const who=(P,v)=>C.filter((c,i)=>P[i]===v).map(c=>c[1]).join(', ')||'personne parmi les candidats suivis';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
-$('qs').innerHTML=T.map(([n,qs])=>`<h2 class="th">${n}</h2>`+qs.map(([id,t,d,P])=>`<div class="q"><h3>${t}</h3><p>${d}</p>${DET[id]?`<details class="det"><summary>Détails : but, effets, limites</summary><p><b>But :</b> ${esc(DET[id][0])}</p><p><b>Effets attendus :</b> ${esc(DET[id][1])}</p><p><b>Limites et critiques :</b> ${esc(DET[id][2])}</p><p class="ds">Sources : ${(DET[id][3]||[]).map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t)}</a>`).join(' · ')}</p></details>`:''}<details class="who"><summary>Qui défend quoi ?</summary><p><b class="pp">Pour :</b> ${who(P,1)}</p><p><b class="cc">Contre :</b> ${who(P,-1)}</p></details><div class="ch" data-q="${id}"><button class="y" data-v="1" aria-pressed="false">C'est bien</button><button class="z" data-v="0" aria-pressed="false">Sans avis</button><button class="n" data-v="-1" aria-pressed="false">Pas bien</button><label><input type="checkbox" id="w_${id}" data-w="${id}"> Important ×2</label></div></div>`).join('')).join('');
+$('qs').innerHTML=T.map(([n,qs])=>`<h2 class="th">${n}</h2>${TD[n]?`<p class="thd">${esc(TD[n])}</p>`:''}`+qs.map(([id,t,d,P])=>`<div class="q"><h3>${t}</h3><p>${d}</p>${DET[id]?`<details class="det"><summary>Détails : but, effets, limites</summary><p><b>But :</b> ${esc(DET[id][0])}</p><p><b>Effets attendus :</b> ${esc(DET[id][1])}</p><p><b>Limites et critiques :</b> ${esc(DET[id][2])}</p><p class="ds">Sources : ${(DET[id][3]||[]).map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t)}</a>`).join(' · ')}</p></details>`:''}<details class="who"><summary>Qui défend quoi ?</summary><p><b class="pp">Pour :</b> ${who(P,1)}</p><p><b class="cc">Contre :</b> ${who(P,-1)}</p></details><div class="ch" data-q="${id}"><button class="y" data-v="1" aria-pressed="false">C'est bien</button><button class="z" data-v="0" aria-pressed="false">Sans avis</button><button class="n" data-v="-1" aria-pressed="false">Pas bien</button><label><input type="checkbox" id="w_${id}" data-w="${id}"> Important ×2</label></div></div>`).join('')).join('');
 const li=([t,u,k])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t)}</a><span class="k">${esc(k)}</span></li>`;
 $('src').innerHTML=C.map(([k,n,p])=>`<h4>${esc(n)} <span class="meta">${esc(p)}</span></h4><ul>`+COMP.map(([cn,b,m])=>m[k]?li([cn,b+m[k],'comparateur']):`<li class="nc">${esc(cn)} : pas de fiche</li>`).join('')+(SPEC[k]||[]).map(li).join('')+'</ul>').join('')
  +`<h4>${esc(THEME[0])}</h4><ul>${THEME[1].map(li).join('')}</ul>`;
@@ -396,7 +406,7 @@ function twMap(){const m={};if(!S.o){TH.forEach(n=>m[n]=1);return m}const c=coef
 let TW={};const tw=n=>TW[n]??1;
 function ensure(){if(!S.o){S.o=TH.slice();S.x=[]}}
 function prio(){
- const it=(t,i,ex)=>`<li class="pi" draggable="true" data-t="${esc(t)}"><span class="n">${ex?'–':i+1}</span><span class="t">${esc(t)}</span>${!ex&&S.o_set?`<label class="w">coef <input type="number" min="0" max="100" step="5" value="${coefs()[i]}" data-c="${i}" aria-label="Coefficient de ${esc(t)}"></label>`:''}${ex?`<button data-a="in" aria-label="Remettre ${esc(t)} dans le classement">↑</button>`:`<button data-a="up" aria-label="Monter ${esc(t)}"${i?'':' disabled'}>↑</button><button data-a="dn" aria-label="Descendre ${esc(t)}">↓</button>`}</li>`;
+ const it=(t,i,ex)=>`<li class="pi" draggable="true" data-t="${esc(t)}"><span class="n">${ex?'–':i+1}</span><details class="t"><summary>${esc(t)}</summary><p class="meta">${esc(TD[t]||'')}</p><ul class="pq">${(T.find(x=>x[0]===t)||[0,[]])[1].map(q=>`<li>${esc(q[1])}</li>`).join('')}</ul></details>${!ex&&S.o_set?`<label class="w">coef <input type="number" min="0" max="100" step="5" value="${coefs()[i]}" data-c="${i}" aria-label="Coefficient de ${esc(t)}"></label>`:''}${ex?`<button data-a="in" aria-label="Remettre ${esc(t)} dans le classement">↑</button>`:`<button data-a="up" aria-label="Monter ${esc(t)}"${i?'':' disabled'}>↑</button><button data-a="dn" aria-label="Descendre ${esc(t)}">↓</button>`}</li>`;
  S.o_set=!!S.o;const ord=S.o||TH;
  $('pl').innerHTML=ord.map((t,i)=>it(t,i,false)).join('');$('px').innerHTML=S.x.map(t=>it(t,0,true)).join('')||'<li class="meta" style="padding:8px">Glisse ici un thème, ou descends-le sous le dernier.</li>';
  document.querySelectorAll('input[name=sh]').forEach(r=>r.checked=r.value===S.sh);
